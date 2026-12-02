@@ -70,6 +70,13 @@ const U = "/wp-content/uploads";
 
 export const IMAGES = {
   logo: { src: `${U}/2025/02/Logo-Friseur-George.png`, width: 20717, height: 10550 },
+  /**
+   * Header logo: a pre-sized copy (1100×560 WebP, 50 KB) of the logo above. The original PNG
+   * (20717×10550, 1.7 MB) is too big for the image optimizer: it gave up after ~8 s and sent the
+   * full 1.7 MB file on every first visit (70% of the page weight). Same file as the intro logo,
+   * so it is downloaded once. The original stays for the structured-data logo.
+   */
+  logoWeb: { src: "/intro/logo-intro.webp", width: 1100, height: 560 },
   heroDamen: { src: `${U}/2025/04/150-187-1-1-photoaidcom-greyscale-1024x1019.jpg`, width: 1024, height: 1019 },
   heroHerren: {
     src: `${U}/elementor/thumbs/WhatsApp-Image-2025-07-08-at-19.39.17-rwfsqw5uv4acbhuf52clb6l52em5y9fpqzll34mozk.jpg`,

@@ -14,9 +14,10 @@ function Logo({ mobile = false }: { mobile?: boolean }) {
     <div className="site-branding branding-layout-standard site-brand-logo-only">
       <Link className="brand has-logo-image" href="/" rel="home">
         <Image
-          src={IMAGES.logo.src}
-          width={IMAGES.logo.width}
-          height={IMAGES.logo.height}
+          src={IMAGES.logoWeb.src}
+          width={IMAGES.logoWeb.width}
+          height={IMAGES.logoWeb.height}
+          unoptimized
           className="custom-logo"
           alt={SITE_NAME}
           sizes={mobile ? "200px" : "(max-width: 767px) 200px, 356px"}
