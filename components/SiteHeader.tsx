@@ -64,6 +64,12 @@ export default function SiteHeader() {
   }, [measure]);
 
   const openDrawer = () => {
+    // anchor point for the dropdown variant (body.fg-menu-dropdown): just below the ☰ button
+    const r = toggleRef.current?.getBoundingClientRect();
+    if (r) {
+      document.documentElement.style.setProperty("--fg-menu-top", `${Math.round(r.bottom + 6)}px`);
+      document.documentElement.style.setProperty("--fg-menu-left", `${Math.max(8, Math.round(r.left))}px`);
+    }
     setDrawer({ show: true, active: false });
     document.body.classList.add("showing-popup-drawer-from-left");
     requestAnimationFrame(() => requestAnimationFrame(() => setDrawer({ show: true, active: true })));

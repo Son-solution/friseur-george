@@ -22,6 +22,8 @@ export const INTRO_LEAVING_EVENT = "fg-intro-leaving";
  *   page title centred (was: Kadence white/grey).
  * - DARK_MAP: Google map on /kontakt/ black with white streets (was: normal map).
  * - GLASS_MENU: mobile menu floats over the page on lightly frosted glass (was: black side panel).
+ * - DROPDOWN_MENU: on top of GLASS_MENU, the mobile menu drops down from the ☰ button as a
+ *   narrow vertical list (was: a full-width glass panel over logo and photo).
  * - SERVICE_OVERLAY: /damen/ + /herren/ photo full size, service list on frosted glass on top
  *   (was: list left, photo right).
  * - PRICE_LIST_DESIGN: /preisliste/ built as real text/HTML (was: the price-list images).
@@ -29,6 +31,7 @@ export const INTRO_LEAVING_EVENT = "fg-intro-leaving";
 export const DARK_SUBPAGES = true;
 export const DARK_MAP = true;
 export const GLASS_MENU = true;
+export const DROPDOWN_MENU = true;
 export const SERVICE_OVERLAY = true;
 export const PRICE_LIST_DESIGN = true;
 
@@ -38,6 +41,7 @@ export function designBodyClasses({ subpage }: { subpage: boolean }): string {
   if (subpage && DARK_SUBPAGES) c.push("fg-dark");
   if (DARK_MAP) c.push("fg-map-dark");
   if (GLASS_MENU) c.push("fg-glass-menu");
+  if (GLASS_MENU && DROPDOWN_MENU) c.push("fg-menu-dropdown");
   if (SERVICE_OVERLAY) c.push("fg-service-overlay");
   return c.length ? " " + c.join(" ") : "";
 }
