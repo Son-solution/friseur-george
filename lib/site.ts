@@ -11,6 +11,8 @@ export const SITE_NAME = "Friseur & Kosmetik George";
  */
 export const INTRO_ENABLED = true;
 export const INTRO_SEEN_KEY = "fg-intro-seen";
+/** Fired on window when the intro starts fading out; entrance animations wait for it. */
+export const INTRO_LEAVING_EVENT = "fg-intro-leaving";
 
 /**
  * DESIGN SWITCHES (added 2026-12-01). Set any of them to false to get the previous look back.

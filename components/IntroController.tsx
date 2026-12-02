@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { INTRO_SEEN_KEY } from "@/lib/site";
+import { INTRO_LEAVING_EVENT, INTRO_SEEN_KEY } from "@/lib/site";
 
 /** Hard cap (ms after the intro switched on), only for when the animation never runs at all. */
 const MAX_WAIT_MS = 14000;
@@ -43,6 +43,9 @@ export default function IntroController() {
       finished = true;
       cancelAnimationFrame(raf);
       el.classList.add("is-leaving");
+      // the page's entrance animations (hero images sliding in …) waited for this moment
+      (window as Window & { __fgIntroLeaving?: boolean }).__fgIntroLeaving = true;
+      window.dispatchEvent(new Event(INTRO_LEAVING_EVENT));
       timers.push(
         window.setTimeout(() => {
           el.setAttribute("hidden", "");
