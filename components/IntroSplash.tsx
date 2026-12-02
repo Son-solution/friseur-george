@@ -6,11 +6,24 @@ const INTRO_LOGO = "/intro/logo-intro.webp";
 /**
  * Runs before first paint. The overlay is hidden by default (CSS) and only shown when this
  * script adds `fg-intro-active` to <html>, so if JS is off or this fails, nobody is stuck
- * behind a black screen. Plays once per browser session; `?intro` in the URL forces a replay.
+ * behind a black screen.
+ *
+ * When it plays:
+ * - Home page: every time the visitor arrives from outside – a link from Google/Instagram/
+ *   WhatsApp, a typed address, or a refresh (reload).
+ * - Other pages: only the first page of the browser session (as before).
+ * - Never while browsing inside the site: clicking "Home" or the logo on another page (a full
+ *   page load here, because home has its own root layout – same-origin referrer) or going
+ *   back/forward.
+ * - `?intro` in the URL always forces it.
  */
-const BOOT = `(function(){try{var d=document.documentElement;if(/[?&]intro\\b/.test(location.search)||!sessionStorage.getItem(${JSON.stringify(
-  INTRO_SEEN_KEY,
-)})){d.classList.add("fg-intro-active");window.__fgIntroT0=performance.now();}}catch(e){}})();`;
+const BOOT = `(function(){try{var d=document.documentElement,l=location;
+var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],t=nav?nav.type:"navigate";
+var inside=t==="back_forward"||(t==="navigate"&&!!document.referrer&&document.referrer.indexOf(l.origin+"/")===0);
+var home=l.pathname==="/";
+var seen=!!sessionStorage.getItem(${JSON.stringify(INTRO_SEEN_KEY)});
+if(/[?&]intro\\b/.test(l.search)||(!inside&&(home||!seen))){d.classList.add("fg-intro-active");window.__fgIntroT0=performance.now();}
+}catch(e){}})();`;
 
 /**
  * Runs right after the overlay markup. The black overlay already covers the page, but the

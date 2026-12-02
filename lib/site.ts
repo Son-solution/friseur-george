@@ -6,7 +6,9 @@ export const SITE_URL = "https://friseur-george.de";
 export const SITE_NAME = "Friseur & Kosmetik George";
 
 /**
- * Intro animation (scissors cut + logo) shown once per browser session on the first page view.
+ * Intro animation (scissors cut + logo). Home page: every visit from outside (link, typed
+ * address, refresh) but not when clicking Home from inside the site; other pages: first page
+ * of the session only (rules in components/IntroSplash.tsx).
  * Set to false to switch it off completely. Add ?intro to any URL to replay it.
  */
 export const INTRO_ENABLED = true;
