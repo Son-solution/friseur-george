@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ElementorPage, { Boxed, Full, Heading, Widget } from "@/components/ElementorPage";
 import Image from "@/components/WpImage";
+import PriceList from "@/components/PriceList";
+import { PRICE_LIST_DESIGN } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Preisliste - Friseur & Kosmetik George" },
@@ -10,8 +12,23 @@ export const metadata: Metadata = {
 
 const U = "/wp-content/uploads/2026/03";
 
-/* Desktop/tablet: one combined price-list image. Mobile: three tall images (Damen, Damen 2, Herren). */
+/**
+ * PRICE_LIST_DESIGN (lib/site.ts): true = the price list as real text (components/PriceList.tsx,
+ * a 1:1 rebuild of the images); false = the original images below.
+ */
 export default function PreislistePage() {
+  if (PRICE_LIST_DESIGN) {
+    return (
+      <ElementorPage pageId={1809} extraClass="fg-elementor-page fg-preisliste">
+        <Boxed id="7cf6a59">
+          <Heading id="a68059b">Preisliste</Heading>
+        </Boxed>
+        <PriceList />
+      </ElementorPage>
+    );
+  }
+
+  /* Previous version: desktop/tablet one combined price-list image; mobile three tall images (Damen, Damen 2, Herren). */
   return (
     <ElementorPage pageId={1809}>
       <Boxed id="7cf6a59">

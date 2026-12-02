@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ElementorPage, { Boxed, Heading, Widget } from "@/components/ElementorPage";
 import OpeningHours from "@/components/OpeningHours";
-import { MAPS_EMBED_URL } from "@/lib/site";
+import { DARK_SUBPAGES, MAPS_EMBED_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Kontakt - Friseur & Kosmetik George" },
@@ -17,7 +17,7 @@ export default function KontaktPage() {
       <Boxed id="e38d527">
         <Heading id="85a6014">Öffnungszeiten </Heading>
         <Widget id="f5198f2" type="text-editor">
-          <OpeningHours light />
+          <OpeningHours light={!DARK_SUBPAGES} />
         </Widget>
         <Widget id="801acbe" type="text-editor" html="<p>Dotzheimer Straße 39, 65185 Wiesbaden</p>" />
         <Widget id="4ddfec7" type="google_maps">

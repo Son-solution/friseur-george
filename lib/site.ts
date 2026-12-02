@@ -6,6 +6,39 @@ export const SITE_URL = "https://friseur-george.de";
 export const SITE_NAME = "Friseur & Kosmetik George";
 
 /**
+ * Intro animation (scissors cut + logo) shown once per browser session on the first page view.
+ * Set to false to switch it off completely. Add ?intro to any URL to replay it.
+ */
+export const INTRO_ENABLED = true;
+export const INTRO_SEEN_KEY = "fg-intro-seen";
+
+/**
+ * DESIGN SWITCHES (added 2026-12-01). Set any of them to false to get the previous look back.
+ * - DARK_SUBPAGES: legal pages, Salon, Galerie, Kontakt … black background, white text,
+ *   page title centred (was: Kadence white/grey).
+ * - DARK_MAP: Google map on /kontakt/ black with white streets (was: normal map).
+ * - GLASS_MENU: mobile menu floats over the page on lightly frosted glass (was: black side panel).
+ * - SERVICE_OVERLAY: /damen/ + /herren/ photo full size, service list on frosted glass on top
+ *   (was: list left, photo right).
+ * - PRICE_LIST_DESIGN: /preisliste/ built as real text/HTML (was: the price-list images).
+ */
+export const DARK_SUBPAGES = true;
+export const DARK_MAP = true;
+export const GLASS_MENU = true;
+export const SERVICE_OVERLAY = true;
+export const PRICE_LIST_DESIGN = true;
+
+/** Extra <body> classes that switch the CSS for the options above. */
+export function designBodyClasses({ subpage }: { subpage: boolean }): string {
+  const c: string[] = [];
+  if (subpage && DARK_SUBPAGES) c.push("fg-dark");
+  if (DARK_MAP) c.push("fg-map-dark");
+  if (GLASS_MENU) c.push("fg-glass-menu");
+  if (SERVICE_OVERLAY) c.push("fg-service-overlay");
+  return c.length ? " " + c.join(" ") : "";
+}
+
+/**
  * Salonkee booking widget (the original booking provider).
  * The original links carried Google "Reserve with Google" session tokens
  * (gei, rwg_token, ved) that are single-use tracking values. Only the stable

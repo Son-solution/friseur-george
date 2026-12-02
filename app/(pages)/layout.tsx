@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import "../styles/globals.css";
 import SiteShell from "@/components/SiteShell";
 import { baseMetadata, viewport } from "@/lib/metadata";
+import { designBodyClasses } from "@/lib/site";
 
 export const metadata = baseMetadata;
 export { viewport };
@@ -12,8 +13,8 @@ const BODY_CLASS =
 
 export default function PagesRootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="de-DE">
-      <body className={BODY_CLASS}>
+    <html lang="de-DE" suppressHydrationWarning>
+      <body className={BODY_CLASS + designBodyClasses({ subpage: true })}>
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

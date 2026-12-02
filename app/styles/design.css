@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Design update 2026-12-01. Each block is switched on by a <body> class that comes from
+   the switches in lib/site.ts (designBodyClasses) – set a switch to false to get the
+   previous look back. Black / white / grey only.
+   ========================================================================== */
+
+/* ---------- 1. Dark subpages (body.fg-dark) ---------- */
+/* Scoped to the page content (main#inner-wrap): header, footer, mobile menu and cookie
+   banner keep exactly the colours they have on the home page. */
+body.fg-dark,
+body.fg-dark .site,
+body.fg-dark.content-style-unboxed .site,
+body.fg-dark .content-bg,
+body.fg-dark .entry-hero-container-inner {
+  background: #000;
+}
+body.fg-dark .content-bg { box-shadow: none; }
+body.fg-dark #inner-wrap,
+body.fg-dark #inner-wrap p,
+body.fg-dark #inner-wrap li,
+body.fg-dark #inner-wrap td,
+body.fg-dark #inner-wrap th,
+body.fg-dark #inner-wrap dt,
+body.fg-dark #inner-wrap dd,
+body.fg-dark #inner-wrap summary,
+body.fg-dark #inner-wrap h1,
+body.fg-dark #inner-wrap h2,
+body.fg-dark #inner-wrap h3,
+body.fg-dark #inner-wrap h4,
+body.fg-dark #inner-wrap h5,
+body.fg-dark #inner-wrap .elementor-heading-title {
+  color: #fff;
+}
+body.fg-dark #inner-wrap a:not(.elementor-button):not(.button):not(.fg-service-list a) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+body.fg-dark #inner-wrap hr,
+body.fg-dark #inner-wrap table,
+body.fg-dark #inner-wrap th,
+body.fg-dark #inner-wrap td { border-color: rgba(255, 255, 255, 0.2); }
+/* opening hours: today's row is white with black text */
+body.fg-dark #inner-wrap .fg-hours-row.is-today,
+body.fg-dark #inner-wrap .fg-hours-row.is-today span { color: #000; }
+/* cookie-policy accordions (grey boxes) */
+body.fg-dark #inner-wrap .cmplz-document details.cmplz-dropdown,
+body.fg-dark #inner-wrap .cmplz-document details summary {
+  background: #141414;
+}
+
+/* page titles centred: Kadence title hero + the first heading of Elementor pages */
+body.fg-dark .entry-hero .entry-header,
+body.fg-dark .entry-title { text-align: center; }
+body.fg-dark .entry-hero-container-inner .entry-header { min-height: 150px; }
+body.fg-dark .elementor > .e-con:first-child .elementor-widget-heading,
+body.fg-dark .elementor > .e-con:first-child .elementor-widget-heading .elementor-heading-title {
+  text-align: center;
+}
+
+/* ---------- 2. Dark map (body.fg-map-dark) ---------- */
+/* Google's embed cannot be styled, so a filter remaps it. On this map the streets are a
+   touch darker than the land, so inverting gives black land with light streets; brightness +
+   contrast then push the streets and labels to white (tested against the live embed). */
+body.fg-map-dark .elementor-widget-google_maps .elementor-custom-embed {
+  background: #000;
+  line-height: 0;
+}
+body.fg-map-dark .elementor-widget-google_maps iframe {
+  filter: grayscale(1) invert(1) brightness(2.2) contrast(2.4);
+}
+
+/* ---------- 3. Glass mobile menu (body.fg-glass-menu) ---------- */
+/* The page/hero stays exactly where it is; the menu floats above it on lightly frosted glass. */
+body.fg-glass-menu #mobile-drawer .drawer-overlay {
+  background: rgba(0, 0, 0, 0.12);
+}
+body.fg-glass-menu #mobile-drawer .drawer-inner {
+  top: 12px;
+  left: 12px;
+  right: auto;
+  bottom: auto;
+  width: calc(100% - 24px);
+  max-width: 420px;
+  max-height: calc(100% - 24px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 10, 10, 0.38);
+  -webkit-backdrop-filter: blur(5px) saturate(112%);
+  backdrop-filter: blur(5px) saturate(112%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  transform: translateY(-10px) scale(0.98);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+body.fg-glass-menu #mobile-drawer.active .drawer-inner {
+  transform: none;
+}
+body.fg-glass-menu #mobile-drawer .drawer-content { padding-bottom: 1em; }
+body.fg-glass-menu #mobile-drawer .mobile-navigation ul li > a,
+body.fg-glass-menu #mobile-drawer .mobile-navigation ul li .drawer-nav-drop-wrap {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+body.fg-glass-menu #mobile-drawer .mobile-navigation ul ul {
+  background: transparent;
+}
+
+/* ---------- 4. Damen / Herren: photo full size, list on glass (body.fg-service-overlay) ---------- */
+/* Both children share one grid cell: the photo stretches to the cell, the list floats on it. */
+body.fg-service-overlay .fg-service-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  gap: 0;
+  padding: 10px 16px 50px;
+  align-items: stretch;
+}
+@media (min-width: 768px) {
+  body.fg-service-overlay .fg-service-split {
+    padding: 20px max(30px, calc((100% - 1140px) / 2)) 80px;
+  }
+}
+body.fg-service-overlay .fg-service-photo,
+body.fg-service-overlay .fg-service-list {
+  grid-area: 1 / 1;
+}
+body.fg-service-overlay .fg-service-photo {
+  position: relative;
+  min-height: clamp(560px, 78vh, 740px);
+  overflow: hidden;
+  border-radius: 4px;
+}
+body.fg-service-overlay .fg-service-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 22%;
+}
+body.fg-service-overlay .fg-service-list {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  justify-self: start;
+  width: min(400px, 38%);
+  margin: 32px 0 32px 40px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 10, 10, 0.38);
+  -webkit-backdrop-filter: blur(5px) saturate(112%);
+  backdrop-filter: blur(5px) saturate(112%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+body.fg-service-overlay .fg-service-list ul { border-top: 0; }
+body.fg-service-overlay .fg-service-list li:last-child { border-bottom: 0; }
+body.fg-service-overlay .fg-service-list a { border-radius: 8px; }
+/* mobile: the face stays visible above the glass panel; the photo grows with the list */
+@media (max-width: 767px) {
+  /* tall enough that a short list (Herren) sits below the face */
+  body.fg-service-overlay .fg-service-photo { min-height: 125vw; }
+  body.fg-service-overlay .fg-service-photo img { object-position: center top; }
+  body.fg-service-overlay .fg-service-list {
+    align-self: end;
+    justify-self: stretch;
+    width: auto;
+    margin: 72vw 14px 14px;
+    padding: 6px 10px;
+  }
+  body.fg-service-overlay .fg-service-split .fg-service-list a {
+    font-size: 20px;
+    padding: 0.5em 0.5em;
+  }
+}
+
+/* ---------- 5. Price list as real text (components/PriceList.tsx) ---------- */
+.fg-prices {
+  --slot: 3.3em;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px 70px;
+  background: #000;
+  color: #fff;
+  font-family: "EB Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(15px, 4vw, 17px);
+  line-height: 1.25;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-content: center;
+}
+body .site:has(.fg-prices) { background: #000; }
+.fg-prices-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.fg-prices-title {
+  margin: 0 0 0.7em;
+  font-family: "EB Garamond", serif;
+  font-weight: 600;
+  font-size: 2.6em;
+  line-height: 1.1;
+  text-align: center;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+.fg-prices-title--spacer { display: none; text-decoration: none; }
+.fg-prices-col--2 { margin-top: 1.2em; }
+.fg-prices-col--3 { margin-top: 2.2em; }
+.fg-prices-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.fg-prices-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(var(--n, 1), var(--slot));
+  column-gap: 0.35em;
+  align-items: baseline;
+  padding: 0.3em 0;
+}
+.fg-prices-list--3 { --n: 3; }
+.fg-prices-list--1 { --n: 1; --slot: 4.2em; }
+.fg-prices-name { min-width: 0; }
+.fg-prices-slot {
+  white-space: nowrap;
+  text-align: center;
+}
+.fg-prices-list--1 .fg-prices-slot { text-align: right; }
+.fg-prices-row--under { padding-top: 0; }
+.fg-prices-row--head { padding-top: 0.45em; }
+.fg-prices-headname,
+.fg-prices-u {
+  font-size: 1.2em;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+}
+.fg-prices-u { font-size: 1em; }
+.fg-prices-gap--s { height: 0.35em; }
+.fg-prices-gap--m { height: 0.8em; }
+.fg-prices-gap--l { height: 1.5em; }
+
+/* desktop: the three columns side by side with white dividers, as in the image */
+@media (min-width: 1024px) {
+  .fg-prices {
+    --slot: 2.85em;
+    max-width: 1360px;
+    font-size: clamp(15px, 1.22vw, 18px);
+    grid-template-columns: 1.42fr 1fr 1fr;
+    padding: 10px 30px 80px;
+  }
+  .fg-prices-list--1 { --slot: 3.6em; }
+  .fg-prices-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* the one long free-text line may wrap */
+  .fg-prices-row:not(:has(.fg-prices-slot)) .fg-prices-name { white-space: normal; }
+  .fg-prices-col,
+  .fg-prices-col--2,
+  .fg-prices-col--3 {
+    max-width: none;
+    margin: 0;
+  }
+  .fg-prices-title--spacer { display: block; }
+  .fg-prices-title--spacer::before { content: "\00a0"; }
+  .fg-prices-list { padding: 0 1.6em; }
+  .fg-prices-col--1 .fg-prices-list { padding-left: 0.5em; }
+  .fg-prices-col--2 .fg-prices-list,
+  .fg-prices-col--3 .fg-prices-list {
+    border-left: 4px solid #fff;
+  }
+  /* the middle column spreads its rows over the full height, like the image */
+  .fg-prices-col--2 .fg-prices-list { justify-content: space-between; }
+  .fg-prices-col--3 .fg-prices-list { padding-right: 0.5em; }
+}
+
+/* ---------- Fixes (2026-12-02) ---------- */
+/* Mobile menu close button: Kadence rotated the two bars AND shifted them sideways, which
+   drew a "∨" instead of an "✕". Rotate only, both bars crossing in the middle. */
+.popup-drawer.active .drawer-toggle .toggle-close-bar { transform: rotate(45deg); }
+.popup-drawer.active .drawer-toggle .toggle-close-bar:last-child { transform: rotate(-45deg); }
+
+/* Service pages (Damen/Herren → Schnitt, Färben …): text and FAQ touched the screen edge on
+   phones – give the text container the same 20px side gutters as the rest of the site. */
+@media (max-width: 767px) {
+  /* (the containers render display:inline here – see pages.css – so pad the block widgets) */
+  .fg-elementor-page > .e-con:has(.elementor-widget-eael-adv-accordion) .elementor-widget-text-editor,
+  .fg-elementor-page > .e-con:has(.elementor-widget-eael-adv-accordion) .elementor-widget-eael-adv-accordion {
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- FAQ accordion on black (service pages + Produkte; part of DARK_SUBPAGES) ---------- */
+/* clear distance from the text paragraph above */
+body.fg-dark .elementor-widget-eael-adv-accordion {
+  margin-top: 56px;
+}
+@media (min-width: 768px) {
+  /* centred at the site's content width instead of edge to edge */
+  body.fg-dark .elementor-widget-eael-adv-accordion {
+    margin-top: 72px;
+    padding: 0 30px;
+    box-sizing: border-box;
+  }
+  /* (Elementor overrides max-width on the widget, so cap the list inside it) */
+  body.fg-dark .elementor-widget-eael-adv-accordion .eael-adv-accordion {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+}
+body.fg-dark .eael-adv-accordion {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header {
+  color: #fff;
+  background: transparent;
+  border: 0;
+  padding: 20px 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  padding-left: 16px;
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header.active,
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header.active:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  padding-left: 16px;
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header .eael-accordion-tab-title {
+  color: inherit;
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header .fa-toggle {
+  opacity: 0.7;
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-header.active .fa-toggle {
+  opacity: 1;
+}
+body.fg-dark .eael-adv-accordion .eael-accordion-list .eael-accordion-content {
+  border: 0;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0 16px 22px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+body.fg-dark #inner-wrap .eael-accordion-content p { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- Service page text: comfortable reading width, centred (part of DARK_SUBPAGES) ---------- */
+/* The text widget spanned the whole screen width on desktop (lines ran edge to edge). */
+body.fg-dark .fg-elementor-page > .e-con:has(.elementor-widget-eael-adv-accordion) .elementor-widget-text-editor > .elementor-widget-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  body.fg-dark .fg-elementor-page > .e-con:has(.elementor-widget-eael-adv-accordion) .elementor-widget-text-editor {
+    padding: 0 30px;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- /produkte/ (page 1489): title + intro centred, each GLYNT series as a card ---------- */
+body.fg-dark .elementor-1489 .elementor-widget-text-editor > .elementor-widget-container {
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p { margin: 0; }
+/* title line */
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:first-child {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.25;
+  margin-top: 8px;
+}
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:first-child strong { font-weight: 600; }
+/* intro paragraph */
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:nth-child(2) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 720px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 4px 0 26px;
+}
+/* series cards: "<strong>NAME</strong><br>description" */
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:has(> br) {
+  padding: 22px 24px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.65;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:has(> br):hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+}
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:has(> br) > br { display: none; }
+body.fg-dark .elementor-1489 .elementor-widget-text-editor p:has(> br) > strong:first-child {
+  display: block;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.15em;
+  letter-spacing: 0.06em;
+}
+@media (min-width: 768px) {
+  body.fg-dark .elementor-1489 .elementor-widget-text-editor > .elementor-widget-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  /* an odd last card sits centred on its own row */
+  body.fg-dark .elementor-1489 .elementor-widget-text-editor p:has(> br):last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 9px);
+  }
+}
+
+/* ---------- Desktop header dropdowns (Damen / Herren) on the same frosted glass (GLASS_MENU) ---------- */
+body.fg-glass-menu .fg-menu .sub-menu {
+  padding: 0.5em;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 10, 10, 0.38);
+  -webkit-backdrop-filter: blur(5px) saturate(112%);
+  backdrop-filter: blur(5px) saturate(112%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+body.fg-glass-menu .fg-menu .sub-menu a {
+  border-radius: 7px;
+  transition: background-color 0.2s, color 0.2s;
+}
