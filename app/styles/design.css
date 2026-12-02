@@ -451,3 +451,12 @@ body.fg-glass-menu .fg-menu .sub-menu a {
   border-radius: 7px;
   transition: background-color 0.2s, color 0.2s;
 }
+
+/* ---------- Home hero (mobile): "Damen" / "Herren" no longer glued to their photos ---------- */
+@media (max-width: 767px) {
+  .elementor-9 .elementor-element.elementor-element-27f0c03,
+  .elementor-9 .elementor-element.elementor-element-b8ada4a {
+    margin-top: 18px;
+    margin-bottom: 6px;
+  }
+}
